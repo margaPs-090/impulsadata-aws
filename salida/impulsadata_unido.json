@@ -1,0 +1,162 @@
+{
+  "generado_en": "2026-11-30T19:15:39",
+  "region_aws": "us-east-1",
+  "filtros": {
+    "dynamodb": {
+      "ofertas": "indice estado-salario-index: estado = 'abierta' AND salario >= 24000",
+      "usuarios": "scan: municipio = 'Madrid'",
+      "candidaturas": "indice fecha-index: fecha_candidatura entre 2025-02-01 y 2025-02-28"
+    },
+    "rds": {
+      "ofertas": "estado = 'abierta' y id_oferta en las ofertas de DynamoDB",
+      "usuarios": "municipio = 'Madrid', competencias de nivel Intermedio/Avanzado",
+      "candidaturas": "estado distinto de 'rechazada'"
+    }
+  },
+  "ofertas_abiertas": [
+    {
+      "id_oferta": 1,
+      "dynamodb": {
+        "titulo": "Analista de datos junior",
+        "empresa": "DataSur",
+        "estado": "abierta",
+        "municipio": "Sevilla",
+        "salario": 24000,
+        "fecha_publicacion": "2025-02-01",
+        "id_oferta": 1
+      },
+      "rds": {
+        "empresa": "DataSur",
+        "cif": "B11111111",
+        "email_empresa": "rrhh@datasur.example.com",
+        "municipio_empresa": "Sevilla",
+        "competencias_requeridas": [
+          "Análisis de datos",
+          "Excel",
+          "SQL"
+        ],
+        "num_candidaturas": 1
+      }
+    },
+    {
+      "id_oferta": 3,
+      "dynamodb": {
+        "estado": "abierta",
+        "empresa": "TecnoVega",
+        "salario": 30000,
+        "titulo": "Desarrollador Python",
+        "fecha_publicacion": "2025-02-05",
+        "municipio": "Madrid",
+        "id_oferta": 3
+      },
+      "rds": {
+        "empresa": "TecnoVega",
+        "cif": "B33333333",
+        "email_empresa": "rrhh@tecnovega.example.com",
+        "municipio_empresa": "Madrid",
+        "competencias_requeridas": [
+          "Python",
+          "SQL"
+        ],
+        "num_candidaturas": 3
+      }
+    }
+  ],
+  "usuarios": [
+    {
+      "id_usuario": 1,
+      "dynamodb": {
+        "nombre": "Jorge Guerra",
+        "municipio": "Madrid",
+        "email": "jorge.guerra@example.com",
+        "edad": 38,
+        "id_usuario": 1,
+        "competencia": "Python",
+        "candidaturas": [
+          {
+            "id_oferta": 1,
+            "estado": "pendiente",
+            "id_candidatura": 1,
+            "id_usuario": 1,
+            "fecha_candidatura": "2025-02-10"
+          },
+          {
+            "id_oferta": 3,
+            "estado": "contratado",
+            "id_candidatura": 3,
+            "id_usuario": 1,
+            "fecha_candidatura": "2025-02-15"
+          }
+        ]
+      },
+      "rds": {
+        "telefono": "600000001",
+        "fecha_registro": "2025-01-10",
+        "competencias": [
+          {
+            "competencia": "Python",
+            "nivel": "Avanzado"
+          },
+          {
+            "competencia": "SQL",
+            "nivel": "Intermedio"
+          }
+        ],
+        "candidaturas": [
+          {
+            "id_candidatura": 1,
+            "id_oferta": 1,
+            "oferta": "Analista de datos junior",
+            "estado": "pendiente",
+            "fecha_candidatura": "2025-02-10"
+          },
+          {
+            "id_candidatura": 3,
+            "id_oferta": 3,
+            "oferta": "Desarrollador Python",
+            "estado": "contratado",
+            "fecha_candidatura": "2025-02-15"
+          }
+        ]
+      }
+    },
+    {
+      "id_usuario": 3,
+      "dynamodb": {
+        "nombre": "Pepe García",
+        "municipio": "Madrid",
+        "email": "pepe.garcia@example.com",
+        "edad": 33,
+        "id_usuario": 3,
+        "competencia": "SQL",
+        "candidaturas": [
+          {
+            "id_oferta": 3,
+            "estado": "pendiente",
+            "id_candidatura": 4,
+            "id_usuario": 3,
+            "fecha_candidatura": "2025-02-16"
+          }
+        ]
+      },
+      "rds": {
+        "telefono": "600000003",
+        "fecha_registro": "2025-01-20",
+        "competencias": [],
+        "candidaturas": [
+          {
+            "id_candidatura": 4,
+            "id_oferta": 3,
+            "oferta": "Desarrollador Python",
+            "estado": "pendiente",
+            "fecha_candidatura": "2025-02-16"
+          }
+        ]
+      }
+    }
+  ],
+  "resumen": {
+    "ofertas": 2,
+    "usuarios": 2
+  }
+}
